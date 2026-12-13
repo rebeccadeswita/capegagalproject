@@ -33,3 +33,15 @@ Open http://localhost:3000.
 - Indonesian and English
 - Badges: Rise Again, First Step, Achieved
 - Landing page with waitlist and grand prize rules
+
+## Database setup
+
+Run each file in `supabase/migrations/` once, in order, in the Supabase dashboard: SQL Editor > New query > paste > Run.
+
+- `0001_waitlist.sql`: the pilot waitlist. Visitors can add themselves; only you can see the list (Table Editor > waitlist).
+
+## Deploying on Vercel
+
+1. Import this repository in Vercel.
+2. Under Environment Variables, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the publishable key).
+3. Deploy. Every push to `main` redeploys automatically.
