@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>capegagalproject prototype</title>
+<meta name="claude:search" content="A clickable prototype of a goal-tracking community platform for people starting again after failure. Visitors set a goal with their own target date and milestones, post tangible progress with public, selected or private visibility, earn badges, and submit finished goals for review toward a yearly grand prize. Bilingual Indonesian and English, warm sunrise colours, with sample users.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#140d0b);--ink:light-dark(#1a1412,#f6eee9);--mut:light-dark(#6b5f59,#b8aaa2);
+--sun:#ff5a2e;--sunD:light-dark(#e2461c,#ff7a52);--soft:light-dark(#fff1ea,#2a1813);--line:light-dark(#eadfd9,#3a2a24);
+--deep:light-dark(#2b1d3f,#22172f);--card:light-dark(#ffffff,#1d1411);--ok:#1f9d6a;--warn:#c98a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.p,button.p{background:var(--sun);border-color:var(--sun);color:#fff}
+button.s{min-height:36px;padding:6px 14px;font-size:14px;border-width:1.5px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,textarea,select{font:16px Inter,sans-serif;width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.hint{color:var(--mut);font-size:14px;font-weight:400}
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:800 20px Archivo,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.logo b{color:var(--sun)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:600;font-size:15px}
+nav a.on{background:var(--soft);color:var(--sunD)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;border-radius:0;min-height:36px;padding:4px 12px;font-size:14px}
+.lang button.on{background:var(--ink);color:var(--bg)}
+/* hero */
+.hero{background:var(--deep);color:#fff6f0;padding:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.hero p{font-size:18px;color:#f1dcd2;max-width:34em}
+.hero .btn{border-color:#fff6f0;color:#fff6f0}
+.hero .btn.p{border-color:var(--sun);color:#fff}
+.hero svg{width:100%;height:auto;display:block;border-radius:24px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.step{border-top:3px solid var(--ink);padding-top:12px}
+.step b{display:block;font:800 20px Archivo,sans-serif;margin-bottom:4px}
+.prize{background:var(--sun);color:#fff}
+.prize .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-items:end}
+.prize .big{font:800 clamp(40px,7vw,72px)/1 Archivo,sans-serif}
+/* app */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.card.link{cursor:pointer}
+.card.link:hover{border-color:var(--sun)}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--sunD)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.tag.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.goalhead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.goalhead{grid-template-columns:1fr}}
+.ms{list-style:none;padding:0;margin:0}
+.ms li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ms input{width:22px;height:22px;accent-color:var(--sun);flex:none}
+.ms li.done span{text-decoration:line-through;color:var(--mut)}
+.tl{border-left:3px solid var(--soft);margin-left:8px;padding-left:20px}
+.post{position:relative;margin-bottom:18px}
+.post:before{content:"";position:absolute;left:-29px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--sun);border:3px solid var(--bg)}
+.proof{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.num{font:800 22px Archivo,sans-serif;color:var(--sunD)}
+.post img{max-width:100%;border-radius:12px;margin-top:8px;display:block;max-height:320px;object-fit:cover}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button.on{background:var(--sun);border-color:var(--sun);color:#fff}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.bd{text-align:center;padding:18px 12px;border-radius:18px;border:1.5px solid var(--line)}
+.bd svg{width:72px;height:72px}
+.bd.off{opacity:.42;filter:grayscale(1)}
+.bd b{display:block;margin-top:6px}
+.modal{position:fixed;inset:0;background:rgba(20,10,8,.55);display:none;place-items:center;padding:16px;z-index:10}
+.modal.on{display:grid}
+.modal .card{width:min(560px,100%);max-height:92vh;overflow:auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;display:none;z-index:20;max-width:92vw}
+.toast.on{display:block}
+.empty{text-align:center;padding:40px 16px;color:var(--mut)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button.on{background:var(--ink);color:var(--bg)}
+.sample{font-size:13px;color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){.card.link{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#home" aria-label="capegagalproject home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 24h24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M7 24a8 8 0 0 1 16 0" fill="#ff5a2e"/><path d="M15 4v5M6 8l3 3M24 8l-3 3" stroke="#ff5a2e" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <span>cape<b>gagal</b>project</span>
+  </a>
+  <nav id="nav"></nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="l-id" type="button">ID</button><button id="l-en" type="button">EN</button>
+  </div>
+</div></header>
+
+<main id="app"></main>
+
+<footer class="band"><div class="wrap">
+  <span id="ft"></span>
+  <button class="s" id="reset" type="button"></button>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const T={
+en:{feed:"Community",goals:"My goals",badges:"Badges",review:"Reviewer",join:"Start my comeback",
+heroT:"Failed before? Start again, and show it.",heroP:"Set one goal that matters to you, pick your own deadline, and post real proof as you move. Nobody counts days here. We count steps forward.",
+see:"See real progress",how:"How it works",
+s1:"Name your goal",s1p:"Your dream, what you want to change, and the date you choose.",
+s2:"Break it into milestones",s2p:"Small checkpoints you can actually reach.",
+s3:"Post tangible proof",s3p:"Photos, numbers, notes. Public, for chosen people, or private.",
+s4:"Finish and get verified",s4p:"Mark it achieved. A reviewer confirms it.",
+prizeT:"Grand prize 2027",prizeP:"Every goal completed and verified by the end of December 2027 can win. The team reviews all completed goals in December 2027 and announces winners in January 2028.",
+prizeDec:"Dec 2027",prizeDecP:"Team verifies all completed goals",prizeJan:"Jan 2028",prizeJanP:"Winners announced",
+welcome:"Welcome. Tell us a little about you.",name:"Your name",lang:"Preferred language",story:"My story",storyH:"What did you fail at, and why are you starting again?",cont:"Continue",
+newGoal:"New goal",gTitle:"My goal",gTitleH:"One clear sentence, e.g. Open my own coffee cart",dream:"The dream behind it",change:"What I want to change",cat:"Category",target:"Target date",targetH:"You choose. Any length is fine.",
+ms:"Milestones",msH:"One per line",vis:"Default visibility",create:"Create goal",
+pub:"Public",sel:"Selected people",pri:"Private",pubH:"Everyone in the community can see it",selH:"Only the people you pick",priH:"Only you",
+cats:{career:"Career",health:"Health",money:"Money",learning:"Learning",relationships:"Relationships",creative:"Creative",other:"Other"},
+daysLeft:"days left",daysOver:"days past your date",done:"milestones done",posts:"progress posts",
+addPost:"Post progress",markDone:"Mark goal as achieved",askReview:"Ask a reviewer",
+st:{active:"In progress",declared:"Self-declared achieved",pending:"Waiting for review",verified:"Verified",more:"Needs more proof"},
+note:"What did you do?",number:"A number (optional)",numberH:"e.g. 12 cups sold",photo:"Photo or file (optional)",forMs:"Milestone (optional)",none:"None",
+whoSees:"Who can see this post?",pick:"Pick people",post:"Post",cancel:"Cancel",
+myGoalsT:"Your goals",noGoals:"No goals yet. Start with one.",
+feedT:"Progress from the community",all:"All",cheer:"Cheer",cheered:"Cheered",
+badgesT:"Your badges",prizeStat:"Grand prize status",elig:"Eligible: you have a verified goal.",notElig:"Not yet eligible. Finish a goal and get it verified before 31 Dec 2027.",
+reviewT:"Goals waiting for review",reviewP:"Team view. Check the proof, then verify or ask for more.",verify:"Verify",needMore:"Needs more proof",noReview:"Nothing to review right now.",
+finalProof:"Final proof",finalH:"Show what you achieved",declare:"Mark as achieved",
+reset:"Reset demo",sample:"Sample people and goals for the demo.",ft:"capegagalproject prototype. Nothing here is saved to a server.",
+t_post:"Progress posted",t_goal:"Goal created",t_decl:"Marked as achieved",t_rev:"Sent to a reviewer",t_ver:"Goal verified",t_more:"Asked for more proof",t_badge:"New badge",
+b:{rise:["Rise Again","First goal created"],first:["First Step","First progress post"],proof:["Real Proof","10 posts with photo or number"],half:["Halfway","50% of a goal's milestones"],achieved:["Achieved","A goal marked achieved"],verified:["Verified","A goal verified by a reviewer"],never:["Never Quit","Came back after 30+ days quiet"],cheer:["Cheerleader","25 cheers for others"],final:["2027 Finalist","Shortlisted for the grand prize"]},
+by:"by",ago:"",today:"today",dAgo:"d ago",you:"You",onlyYou:"Only you can see this",onlySel:"Visible to"},
+id:{feed:"Komunitas",goals:"Target saya",badges:"Lencana",review:"Peninjau",join:"Mulai bangkit",
+heroT:"Pernah gagal? Mulai lagi, dan buktikan.",heroP:"Tetapkan satu target yang penting bagimu, pilih tenggat waktumu sendiri, dan unggah bukti nyata setiap kali kamu melangkah. Di sini tidak ada hitungan hari. Yang dihitung adalah langkah maju.",
+see:"Lihat progres nyata",how:"Cara kerjanya",
+s1:"Tentukan targetmu",s1p:"Mimpimu, apa yang ingin diubah, dan tanggal pilihanmu.",
+s2:"Pecah jadi tahapan",s2p:"Pencapaian kecil yang benar-benar bisa diraih.",
+s3:"Unggah bukti nyata",s3p:"Foto, angka, catatan. Publik, orang terpilih, atau pribadi.",
+s4:"Selesaikan dan diverifikasi",s4p:"Tandai tercapai. Peninjau akan mengonfirmasi.",
+prizeT:"Hadiah utama 2027",prizeP:"Setiap target yang selesai dan terverifikasi sampai akhir Desember 2027 berpeluang menang. Tim meninjau semua target selesai pada Desember 2027 dan mengumumkan pemenang pada Januari 2028.",
+prizeDec:"Des 2027",prizeDecP:"Tim memverifikasi semua target selesai",prizeJan:"Jan 2028",prizeJanP:"Pengumuman pemenang",
+welcome:"Selamat datang. Ceritakan sedikit tentang dirimu.",name:"Nama kamu",lang:"Bahasa pilihan",story:"Ceritaku",storyH:"Apa kegagalanmu, dan kenapa kamu mulai lagi?",cont:"Lanjut",
+newGoal:"Target baru",gTitle:"Targetku",gTitleH:"Satu kalimat jelas, misalnya Buka gerobak kopi sendiri",dream:"Mimpi di baliknya",change:"Yang ingin kuubah",cat:"Kategori",target:"Tanggal target",targetH:"Kamu yang pilih. Berapa lama pun boleh.",
+ms:"Tahapan",msH:"Satu per baris",vis:"Visibilitas bawaan",create:"Buat target",
+pub:"Publik",sel:"Orang terpilih",pri:"Pribadi",pubH:"Semua anggota komunitas bisa melihat",selH:"Hanya orang yang kamu pilih",priH:"Hanya kamu",
+cats:{career:"Karier",health:"Kesehatan",money:"Keuangan",learning:"Belajar",relationships:"Hubungan",creative:"Kreatif",other:"Lainnya"},
+daysLeft:"hari lagi",daysOver:"hari lewat tanggalmu",done:"tahapan selesai",posts:"unggahan progres",
+addPost:"Unggah progres",markDone:"Tandai target tercapai",askReview:"Minta peninjau",
+st:{active:"Sedang berjalan",declared:"Tercapai (klaim sendiri)",pending:"Menunggu tinjauan",verified:"Terverifikasi",more:"Perlu bukti tambahan"},
+note:"Apa yang kamu lakukan?",number:"Angka (opsional)",numberH:"misalnya 12 gelas terjual",photo:"Foto atau berkas (opsional)",forMs:"Tahapan (opsional)",none:"Tidak ada",
+whoSees:"Siapa yang bisa melihat unggahan ini?",pick:"Pilih orang",post:"Unggah",cancel:"Batal",
+myGoalsT:"Target kamu",noGoals:"Belum ada target. Mulai dengan satu.",
+feedT:"Progres dari komunitas",all:"Semua",cheer:"Semangati",cheered:"Disemangati",
+badgesT:"Lencana kamu",prizeStat:"Status hadiah utama",elig:"Memenuhi syarat: kamu punya target terverifikasi.",notElig:"Belum memenuhi syarat. Selesaikan target dan dapatkan verifikasi sebelum 31 Des 2027.",
+reviewT:"Target menunggu tinjauan",reviewP:"Tampilan tim. Periksa buktinya, lalu verifikasi atau minta tambahan.",verify:"Verifikasi",needMore:"Perlu bukti tambahan",noReview:"Belum ada yang perlu ditinjau.",
+finalProof:"Bukti akhir",finalH:"Tunjukkan apa yang sudah kamu capai",declare:"Tandai tercapai",
+reset:"Atur ulang demo",sample:"Orang dan target contoh untuk demo.",ft:"Prototipe capegagalproject. Tidak ada data yang disimpan ke server.",
+t_post:"Progres diunggah",t_goal:"Target dibuat",t_decl:"Ditandai tercapai",t_rev:"Dikirim ke peninjau",t_ver:"Target terverifikasi",t_more:"Diminta bukti tambahan",t_badge:"Lencana baru",
+b:{rise:["Bangkit","Target pertama dibuat"],first:["Langkah Pertama","Unggahan progres pertama"],proof:["Bukti Nyata","10 unggahan dengan foto atau angka"],half:["Setengah Jalan","50% tahapan sebuah target"],achieved:["Tercapai","Sebuah target ditandai tercapai"],verified:["Terverifikasi","Target diverifikasi peninjau"],never:["Pantang Menyerah","Kembali setelah 30+ hari diam"],cheer:["Penyemangat","25 semangat untuk orang lain"],final:["Finalis 2027","Masuk daftar pendek hadiah utama"]},
+by:"oleh",today:"hari ini",dAgo:"h lalu",you:"Kamu",onlyYou:"Hanya kamu yang bisa melihat",onlySel:"Terlihat oleh"}};
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addD=n=>{const d=today();d.setDate(d.getDate()+n);return dstr(d)};
+const diff=s=>Math.round((parse(s)-today())/864e5);
+const COL=["#ff5a2e","#2b1d3f","#1f9d6a","#c98a00","#d6336c","#3a6ea5"];
+
+const PEOPLE=[{id:"me",name:"Rina"},{id:"p1",name:"Bayu"},{id:"p2",name:"Sari"},{id:"p3",name:"Dimas"},{id:"p4",name:"Maya"},{id:"p5",name:"Andre"}];
+
+function seed(){
+  return {lang:"id",onboarded:true,me:{name:"Rina",story:"Usaha katering saya tutup tahun lalu. Saya mau mulai lagi, lebih kecil dan lebih rapi."},
+  cheers:{},cheerCount:18,lastPostGap:0,
+  goals:[
+   {id:"g1",owner:"me",title:"Buka gerobak kopi sendiri",dream:"Punya usaha kecil yang bisa menghidupi keluarga",change:"Berhenti menunda dan mulai dari modal kecil",cat:"career",target:addD(140),vis:"public",status:"active",
+    ms:[{t:"Belajar resep 5 minuman",d:true},{t:"Kumpulkan modal Rp 8 juta",d:true},{t:"Beli gerobak bekas",d:false},{t:"Jualan hari pertama",d:false}]},
+   {id:"g2",owner:"me",title:"Run my first 10 km",dream:"Feel strong in my body again",change:"Walk less to the couch, more to the park",cat:"health",target:addD(60),vis:"sel",sel:["p2","p4"],status:"active",
+    ms:[{t:"Run 3 km without stopping",d:true},{t:"Run 5 km",d:false},{t:"Run 10 km",d:false}]},
+   {id:"g3",owner:"p1",title:"Lulus sertifikasi IT setelah 2x gagal",dream:"Kerja di bidang jaringan",change:"Belajar konsisten, bukan sistem kebut semalam",cat:"learning",target:addD(-5),vis:"public",status:"pending",
+    ms:[{t:"Selesaikan modul 1-6",d:true},{t:"3 ujian simulasi di atas 80",d:true},{t:"Ujian resmi",d:true}]},
+   {id:"g4",owner:"p2",title:"Pay off my credit card debt",dream:"Sleep without money stress",change:"Track every expense",cat:"money",target:addD(200),vis:"public",status:"active",
+    ms:[{t:"List all debts",d:true},{t:"Pay first Rp 5 juta",d:true},{t:"Pay second Rp 5 juta",d:false},{t:"Zero balance",d:false}]},
+   {id:"g5",owner:"p3",title:"Rilis 1 lagu buatan sendiri",dream:"Kembali bermusik setelah band bubar",change:"Rekam di rumah, tidak menunggu studio",cat:"creative",target:addD(-2),vis:"public",status:"pending",
+    ms:[{t:"Tulis lirik",d:true},{t:"Rekam demo",d:true},{t:"Unggah ke platform musik",d:true}]}],
+  posts:[
+   {id:"x1",goal:"g1",by:"me",note:"Modal terkumpul! Hasil jualan kue kering dan tabungan 4 bulan.",num:"Rp 8.000.000",ms:1,vis:"public",at:addD(-3),cheers:12},
+   {id:"x2",goal:"g1",by:"me",note:"Uji coba 5 resep ke tetangga. Kopi gula aren paling laku.",num:"40 gelas",ms:0,vis:"public",at:addD(-21),cheers:7},
+   {id:"x3",goal:"g2",by:"me",note:"3 km tanpa berhenti untuk pertama kalinya.",num:"3,1 km · 21 menit",ms:0,vis:"sel",sel:["p2","p4"],at:addD(-6),cheers:2},
+   {id:"x4",goal:"g3",by:"p1",note:"LULUS! Percobaan ketiga. Skor 86.",num:"86 / 100",ms:2,vis:"public",at:addD(-5),cheers:31},
+   {id:"x5",goal:"g4",by:"p2",note:"Second payment done. Halfway feels real now.",num:"Rp 10.000.000 paid",ms:1,vis:"public",at:addD(-1),cheers:9},
+   {id:"x6",goal:"g5",by:"p3",note:"Lagu pertama sudah tayang. Didengar 300 kali minggu ini.",num:"300 plays",ms:2,vis:"public",at:addD(-2),cheers:24},
+   {id:"x7",goal:"g1",by:"me",note:"Catatan pribadi: harga gerobak bekas Rp 3-5 juta, cek 3 penjual minggu depan.",num:"",ms:null,vis:"pri",at:addD(-1),cheers:0}]};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem("cgp-demo"))}catch(e){}
+if(!S||!S.goals)S=seed();
+const save=()=>{try{localStorage.setItem("cgp-demo",JSON.stringify(S))}catch(e){}};
+const t=k=>T[S.lang][k];
+const person=id=>id==="me"?{id:"me",name:S.me.name||"Rina"}:PEOPLE.find(p=>p.id===id)||{name:"?"};
+const av=id=>{const p=person(id);const i=PEOPLE.findIndex(x=>x.id===id);return `<span class="av" style="background:${COL[(i<0?0:i)%COL.length]}">${esc(p.name[0])}</span>`};
+const goal=id=>S.goals.find(g=>g.id===id);
+const pct=g=>g.ms.length?Math.round(g.ms.filter(m=>m.d).length/g.ms.length*100):0;
+const ago=s=>{const n=-diff(s);return n<=0?t("today"):n+" "+t("dAgo")};
+const app=document.getElementById("app");
+const toastEl=document.getElementById("toast");
+let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("on"),2600)};
+const modal=document.getElementById("modal"),mbox=document.getElementById("mbox");
+const openM=h=>{mbox.innerHTML=h;modal.classList.add("on");const f=mbox.querySelector("textarea,input,button");f&&f.focus()};
+const closeM=()=>modal.classList.remove("on");
+modal.addEventListener("click",e=>{if(e.target===modal)closeM()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+
+function stTag(s){const c=s==="verified"?"ok":s==="more"?"warn":"";return `<span class="tag ${c}">${esc(t("st")[s])}</span>`}
+function visTag(v,sel){
+  if(v==="pri")return `<span class="tag">${t("pri")}</span>`;
+  if(v==="sel")return `<span class="tag">${t("onlySel")} ${esc((sel||[]).map(i=>person(i).name).join(", "))}</span>`;
+  return `<span class="tag">${t("pub")}</span>`;
+}
+
+/* badges */
+const BADGES=["rise","first","proof","half","achieved","verified","never","cheer","final"];
+function earned(){
+  const mine=S.goals.filter(g=>g.owner==="me"),mp=S.posts.filter(p=>p.by==="me");
+  return {rise:mine.length>0,first:mp.length>0,proof:mp.filter(p=>p.num||p.img).length>=10,half:mine.some(g=>pct(g)>=50),
+    achieved:mine.some(g=>g.status!=="active"),verified:mine.some(g=>g.status==="verified"),never:S.lastPostGap>=30,cheer:S.cheerCount>=25,final:false};
+}
+const BCOL={rise:"#ff5a2e",first:"#ff8a3d",proof:"#c98a00",half:"#d6336c",achieved:"#1f9d6a",verified:"#3a6ea5",never:"#2b1d3f",cheer:"#e2461c",final:"#8a5a00"};
+const medal=k=>`<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M24 4h10l-4 22h-10zM48 4h-10l4 22h10z" fill="${BCOL[k]}" opacity=".55"/><circle cx="36" cy="44" r="24" fill="${BCOL[k]}"/><circle cx="36" cy="44" r="17" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M26 50a10 10 0 0 1 20 0" fill="#fff"/><path d="M36 30v5M27 34l3 3M45 34l-3 3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+let lastEarned=earned();
+function checkBadges(){const e=earned();for(const k of BADGES)if(e[k]&&!lastEarned[k]){setTimeout(()=>toast(t("t_badge")+": "+t("b")[k][0]),1400)}lastEarned=e}
+
+/* views */
+const HERO=`<svg viewBox="0 0 600 440" role="img" aria-label="A path winding up a hill toward a rising sun">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2557"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient>
+<linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff5a2e"/></linearGradient></defs>
+<rect width="600" height="440" fill="url(#sky)"/>
+<circle cx="400" cy="250" r="92" fill="url(#sn)"/>
+<g stroke="#ffd9a8" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M400 128v-30M318 170l-20-20M482 170l20-20M290 250h-30M510 250h30"/></g>
+<path d="M0 300C90 250 170 270 250 250S420 210 600 260V440H0z" fill="#b8466a" opacity=".55"/>
+<path d="M0 340C120 300 220 330 320 300S500 270 600 300V440H0z" fill="#6e2a55"/>
+<path d="M0 390C140 360 260 390 380 365S540 345 600 360V440H0z" fill="#2b1d3f"/>
+<path d="M120 440C170 400 230 395 260 372S300 330 345 318S390 300 400 292" fill="none" stroke="#ffd27a" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+<g fill="#2b1d3f"><circle cx="190" cy="402" r="4"/><circle cx="260" cy="372" r="4"/><circle cx="330" cy="322" r="4"/></g>
+<g transform="translate(330 270)"><circle cx="0" cy="0" r="9" fill="#1a1412"/><path d="M0 9l-3 24M-3 33l-9 18M-3 33l10 16M-2 16l-12 8M-1 15l14-12" stroke="#1a1412" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g transform="translate(396 286)"><path d="M0 0v-40" stroke="#fff6f0" stroke-width="3"/><path d="M0-40l26 8-26 8z" fill="#ff5a2e"/></g>
+<g font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#fff6f0"><text x="150" y="428">gagal</text><text x="214" y="396">mulai lagi</text><text x="410" y="280">tercapai</text></g>
+</svg>`;
+
+function vHome(){
+  const pub=S.posts.filter(p=>p.vis==="public").sort((a,b)=>a.at<b.at?1:-1).slice(0,3);
+  return `<section class="hero"><div class="wrap">
+   <div><h1>${t("heroT")}</h1><p>${t("heroP")}</p>
+   <div class="acts"><a class="btn p" href="#join">${t("join")}</a><a class="btn" href="#feed">${t("see")}</a></div></div>
+   <div>${HERO}</div></div></section>
+  <section class="band"><div class="wrap"><h2>${t("how")}</h2><div class="steps">
+   ${[1,2,3,4].map(i=>`<div class="step"><b>${t("s"+i)}</b>${t("s"+i+"p")}</div>`).join("")}</div></div></section>
+  <section class="band prize"><div class="wrap">
+   <div><h2>${t("prizeT")}</h2><p>${t("prizeP")}</p></div>
+   <div><div class="big">${t("prizeDec")}</div>${t("prizeDecP")}</div>
+   <div><div class="big">${t("prizeJan")}</div>${t("prizeJanP")}</div></div></section>
+  <section class="band"><div class="wrap"><h2>${t("feedT")}</h2><div class="grid">${pub.map(postCard).join("")}</div>
+   <p class="sample" style="margin-top:12px">${t("sample")}</p></div></section>`;
+}
+
+function vJoin(){
+  return `<section class="band"><div class="wrap" style="max-width:640px">
+   <h1>${t("join")}</h1><p>${t("welcome")}</p>
+   <form id="fJoin"><label for="jName">${t("name")}</label><input id="jName" value="${esc(S.me.name)}" required>
+   <label for="jLang">${t("lang")}</label><select id="jLang"><option value="id"${S.lang==="id"?" selected":""}>Bahasa Indonesia</option><option value="en"${S.lang==="en"?" selected":""}>English</option></select>
+   <label for="jStory">${t("story")} <span class="hint">${t("storyH")}</span></label><textarea id="jStory">${esc(S.me.story)}</textarea>
+   <div class="acts"><button class="p" type="submit">${t("cont")}</button></div></form></div></section>`;
+}
+
+function visPicker(id,v,sel){
+  return `<div class="seg" id="${id}" role="radiogroup">${["public","sel","pri"].map(k=>`<button type="button" data-v="${k}" class="${v===k?"on":""}" aria-pressed="${v===k}">${t(k==="public"?"pub":k)}</button>`).join("")}</div>
+  <p class="hint" id="${id}-h" style="margin-top:6px">${t(v==="public"?"pubH":v+"H")}</p>
+  <div class="chips" id="${id}-p" ${v==="sel"?"":"hidden"}>${PEOPLE.filter(p=>p.id!=="me").map(p=>`<button type="button" class="s ${(sel||[]).includes(p.id)?"on":""}" data-p="${p.id}">${esc(p.name)}</button>`).join("")}</div>`;
+}
+function bindVis(id,st){
+  const box=document.getElementById(id);
+  box.onclick=e=>{const b=e.target.closest("button");if(!b)return;st.v=b.dataset.v;
+    box.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});
+    document.getElementById(id+"-h").textContent=t(st.v==="public"?"pubH":st.v+"H");
+    document.getElementById(id+"-p").hidden=st.v!=="sel"};
+  document.getElementById(id+"-p").onclick=e=>{const b=e.target.closest("button");if(!b)return;b.classList.toggle("on");
+    const p=b.dataset.p;st.sel=st.sel.includes(p)?st.sel.filter(x=>x!==p):[...st.sel,p]};
+}
+
+function vNew(){
+  const c=t("cats");
+  return `<section class="band"><div class="wrap" style="max-width:680px">
+   <h1>${t("newGoal")}</h1>
+   <form id="fGoal"><label for="gT">${t("gTitle")} <span class="hint">${t("gTitleH")}</span></label><input id="gT" required>
+   <label for="gD">${t("dream")}</label><input id="gD">
+   <label for="gC">${t("change")}</label><input id="gC">
+   <div class="row" style="align-items:flex-start"><div style="flex:1 1 200px"><label for="gK">${t("cat")}</label><select id="gK">${Object.keys(c).map(k=>`<option value="${k}">${c[k]}</option>`).join("")}</select></div>
+   <div style="flex:1 1 200px"><label for="gDt">${t("target")}</label><input type="date" id="gDt" value="${addD(90)}" required></div></div>
+   <p class="hint">${t("targetH")}</p>
+   <label for="gM">${t("ms")} <span class="hint">${t("msH")}</span></label><textarea id="gM"></textarea>
+   <label>${t("vis")}</label>${visPicker("gV","public",[])}
+   <div class="acts"><button class="p" type="submit">${t("create")}</button><a class="btn" href="#goals">${t("cancel")}</a></div></form></div></section>`;
+}
+
+function goalCard(g){
+  const d=diff(g.target),n=S.posts.filter(p=>p.goal===g.id).length;
+  return `<div class="card link" data-go="goal-${g.id}" tabindex="0">
+   <div class="row between"><span class="tag">${t("cats")[g.cat]}</span>${stTag(g.status)}</div>
+   <h3 style="margin-top:10px">${esc(g.title)}</h3>
+   <div class="bar"><i style="width:${pct(g)}%"></i></div>
+   <div class="meta"><span>${g.ms.filter(m=>m.d).length}/${g.ms.length} ${t("done")}</span><span>${n} ${t("posts")}</span><span>${d>=0?d+" "+t("daysLeft"):-d+" "+t("daysOver")}</span></div></div>`;
+}
+function vGoals(){
+  const mine=S.goals.filter(g=>g.owner==="me");
+  return `<section class="band"><div class="wrap"><div class="row between"><h1>${t("myGoalsT")}</h1><a class="btn p" href="#new-goal">+ ${t("newGoal")}</a></div>
+   <div class="grid" style="margin-top:18px">${mine.length?mine.map(goalCard).join(""):`<div class="empty">${t("noGoals")}</div>`}</div></div></section>`;
+}
+
+function canSee(p){return p.by==="me"||p.vis==="public"||(p.vis==="sel"&&(p.sel||[]).includes("me"))}
+function postCard(p,inTl){
+  const g=goal(p.goal),who=person(p.by),c=S.cheers[p.id];
+  return `<article class="${inTl?"post card":"card"}">
+   <div class="row">${av(p.by)}<div><b>${esc(p.by==="me"?t("you"):who.name)}</b><div class="meta">${ago(p.at)}${inTl?"":` · <a href="#goal-${g.id}">${esc(g.title)}</a>`}</div></div></div>
+   ${p.ms!=null&&g.ms[p.ms]?`<div style="margin-top:10px"><span class="tag ok">✓ ${esc(g.ms[p.ms].t)}</span></div>`:""}
+   <p style="margin-top:10px">${esc(p.note)}</p>
+   ${p.num?`<div class="num">${esc(p.num)}</div>`:""}
+   ${p.img?`<img src="${p.img}" alt="">`:""}
+   <div class="row between" style="margin-top:10px">${visTag(p.vis,p.sel)}
+   ${p.by==="me"?`<span class="meta">♥ ${p.cheers}</span>`:`<button class="s" data-cheer="${p.id}" aria-pressed="${!!c}">${c?t("cheered"):t("cheer")} · ${p.cheers+(c?1:0)}</button>`}</div></article>`;
+}
+
+function vGoal(id){
+  const g=goal(id);if(!g)return vGoals();
+  const mine=g.owner==="me",ps=S.posts.filter(p=>p.goal===id&&canSee(p)).sort((a,b)=>a.at<b.at?1:-1),d=diff(g.target);
+  let act="";
+  if(mine&&g.status==="active")act=`<button class="p" id="bPost">+ ${t("addPost")}</button><button id="bDecl">${t("markDone")}</button>`;
+  else if(mine&&(g.status==="declared"||g.status==="more"))act=`<button class="p" id="bPost">+ ${t("addPost")}</button><button id="bRev">${t("askReview")}</button>`;
+  return `<section class="band"><div class="wrap">
+   <div class="goalhead"><div>
+    <div class="row"><span class="tag">${t("cats")[g.cat]}</span>${stTag(g.status)}${visTag(g.vis,g.sel)}</div>
+    <h1 style="margin-top:12px">${esc(g.title)}</h1>
+    <div class="row" style="margin-bottom:10px">${av(g.owner)}<b>${esc(mine?t("you"):person(g.owner).name)}</b></div>
+    ${g.dream?`<p><b>${t("dream")}:</b> ${esc(g.dream)}</p>`:""}${g.change?`<p><b>${t("change")}:</b> ${esc(g.change)}</p>`:""}
+    <div class="acts">${act}</div></div>
+   <div class="card"><div class="num" style="font-size:44px">${pct(g)}%</div>
+    <div class="bar"><i style="width:${pct(g)}%"></i></div>
+    <div class="meta" style="margin-bottom:10px"><span>${t("target")}: ${esc(g.target)}</span><span>${d>=0?d+" "+t("daysLeft"):-d+" "+t("daysOver")}</span></div>
+    <h3>${t("ms")}</h3><ul class="ms">${g.ms.map((m,i)=>`<li class="${m.d?"done":""}"><input type="checkbox" id="ms-${i}" data-ms="${i}" ${m.d?"checked":""} ${mine&&g.status==="active"?"":"disabled"}><span>${esc(m.t)}</span></li>`).join("")}</ul></div></div>
+   <h2 style="margin-top:36px">${t("posts")[0].toUpperCase()+t("posts").slice(1)}</h2>
+   <div class="tl">${ps.map(p=>postCard(p,true)).join("")||`<div class="empty">—</div>`}</div></div></section>`;
+}
+
+function postForm(g,final){
+  return `<h2>${final?t("finalProof"):t("addPost")}</h2><p class="hint">${esc(g.title)}</p>
+  <form id="fPost"><label for="pN">${final?t("finalH"):t("note")}</label><textarea id="pN" required></textarea>
+  <label for="pNum">${t("number")} <span class="hint">${t("numberH")}</span></label><input id="pNum">
+  <label for="pF">${t("photo")}</label><input type="file" id="pF" accept="image/*">
+  ${final?"":`<label for="pM">${t("forMs")}</label><select id="pM"><option value="">${t("none")}</option>${g.ms.map((m,i)=>`<option value="${i}">${esc(m.t)}</option>`).join("")}</select>`}
+  <label>${t("whoSees")}</label>${visPicker("pV",final?"public":g.vis,g.sel||[])}
+  <div class="acts"><button class="p" type="submit">${final?t("declare"):t("post")}</button><button type="button" id="pX">${t("cancel")}</button></div></form>`;
+}
+function openPost(g,final){
+  openM(postForm(g,final));
+  const st={v:final?"public":g.vis,sel:[...(g.sel||[])]};bindVis("pV",st);
+  let img=null;
+  document.getElementById("pF").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>img=r.result;r.readAsDataURL(f)};
+  document.getElementById("pX").onclick=closeM;
+  document.getElementById("fPost").onsubmit=e=>{e.preventDefault();
+    const msv=final?null:document.getElementById("pM").value;
+    const p={id:"x"+Date.now(),goal:g.id,by:"me",note:document.getElementById("pN").value.trim(),num:document.getElementById("pNum").value.trim(),
+      ms:msv===""||msv==null?null:+msv,vis:st.v,sel:st.sel,at:dstr(today()),cheers:0,img};
+    S.posts.push(p);
+    if(p.ms!=null)g.ms[p.ms].d=true;
+    if(final){g.status="declared";toast(t("t_decl"))}else toast(t("t_post"));
+    save();closeM();render();checkBadges()};
+}
+
+function vFeed(){
+  const f=S.filter||"all",c=t("cats");
+  const ps=S.posts.filter(p=>p.vis==="public"&&(f==="all"||goal(p.goal).cat===f)).sort((a,b)=>a.at<b.at?1:-1);
+  return `<section class="band"><div class="wrap"><h1>${t("feedT")}</h1>
+   <div class="filters">${["all",...Object.keys(c)].map(k=>`<button class="s ${f===k?"on":""}" data-f="${k}">${k==="all"?t("all"):c[k]}</button>`).join("")}</div>
+   <div class="grid">${ps.map(p=>postCard(p)).join("")||`<div class="empty">—</div>`}</div>
+   <p class="sample" style="margin-top:12px">${t("sample")}</p></div></section>`;
+}
+
+function vBadges(){
+  const e=earned(),ok=S.goals.some(g=>g.owner==="me"&&g.status==="verified"),b=t("b");
+  return `<section class="band"><div class="wrap"><h1>${t("badgesT")}</h1>
+   <div class="badges">${BADGES.map(k=>`<div class="bd ${e[k]?"":"off"}">${medal(k)}<b>${b[k][0]}</b><span class="hint">${b[k][1]}</span></div>`).join("")}</div></div></section>
+  <section class="band prize"><div class="wrap"><div><h2>${t("prizeStat")}</h2><p style="font-size:18px">${ok?t("elig"):t("notElig")}</p></div>
+   <div><div class="big">${t("prizeDec")}</div>${t("prizeDecP")}</div><div><div class="big">${t("prizeJan")}</div>${t("prizeJanP")}</div></div></section>`;
+}
+
+function vReview(){
+  const q=S.goals.filter(g=>g.status==="pending");
+  return `<section class="band"><div class="wrap"><h1>${t("reviewT")}</h1><p>${t("reviewP")}</p>
+   <div class="grid">${q.map(g=>{const last=S.posts.filter(p=>p.goal===g.id&&p.vis!=="pri").sort((a,b)=>a.at<b.at?1:-1)[0];
+     return `<div class="card"><div class="row">${av(g.owner)}<b>${esc(person(g.owner).name)}</b></div>
+     <h3 style="margin-top:10px"><a href="#goal-${g.id}">${esc(g.title)}</a></h3>
+     <div class="meta">${g.ms.filter(m=>m.d).length}/${g.ms.length} ${t("done")} · ${S.posts.filter(p=>p.goal===g.id).length} ${t("posts")}</div>
+     ${last?`<p style="margin-top:10px">“${esc(last.note)}”</p>${last.num?`<div class="num">${esc(last.num)}</div>`:""}`:""}
+     <div class="acts"><button class="p s" data-ver="${g.id}">${t("verify")}</button><button class="s" data-more="${g.id}">${t("needMore")}</button></div></div>`}).join("")||`<div class="empty">${t("noReview")}</div>`}</div></div></section>`;
+}
+
+/* routing */
+const NAV=[["feed","feed"],["goals","goals"],["badges","badges"],["review","review"]];
+function render(){
+  const h=(location.hash||"#home").slice(1);
+  document.documentElement.lang=S.lang;
+  document.getElementById("nav").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" class="${h===k||(k==="goals"&&h.startsWith("goal"))?"on":""}">${t(l)}</a>`).join("");
+  document.getElementById("l-id").classList.toggle("on",S.lang==="id");document.getElementById("l-en").classList.toggle("on",S.lang==="en");
+  document.getElementById("ft").textContent=t("ft");document.getElementById("reset").textContent=t("reset");
+  app.innerHTML=h==="feed"?vFeed():h==="goals"?vGoals():h==="new-goal"?vNew():h==="badges"?vBadges():h==="review"?vReview():h==="join"?vJoin():h.startsWith("goal-")?vGoal(h.slice(5)):vHome();
+  bind(h);
+}
+function bind(h){
+  const fj=document.getElementById("fJoin");
+  if(fj)fj.onsubmit=e=>{e.preventDefault();S.me.name=document.getElementById("jName").value.trim()||"Rina";S.me.story=document.getElementById("jStory").value;S.lang=document.getElementById("jLang").value;S.onboarded=true;save();location.hash="#new-goal"};
+  const fg=document.getElementById("fGoal");
+  if(fg){const st={v:"public",sel:[]};bindVis("gV",st);
+    fg.onsubmit=e=>{e.preventDefault();const id="g"+Date.now();
+      S.goals.push({id,owner:"me",title:document.getElementById("gT").value.trim(),dream:document.getElementById("gD").value.trim(),change:document.getElementById("gC").value.trim(),
+        cat:document.getElementById("gK").value,target:document.getElementById("gDt").value,vis:st.v,sel:st.sel,status:"active",
+        ms:document.getElementById("gM").value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>({t:s,d:false}))});
+      save();toast(t("t_goal"));location.hash="#goal-"+id;checkBadges()}}
+  if(h.startsWith("goal-")){const g=goal(h.slice(5));if(!g)return;
+    const bp=document.getElementById("bPost");if(bp)bp.onclick=()=>openPost(g,false);
+    const bd=document.getElementById("bDecl");if(bd)bd.onclick=()=>openPost(g,true);
+    const br=document.getElementById("bRev");if(br)br.onclick=()=>{g.status="pending";save();toast(t("t_rev"));render()};
+    app.querySelectorAll("[data-ms]").forEach(c=>c.onchange=()=>{g.ms[+c.dataset.ms].d=c.checked;save();render();checkBadges()})}
+}
+app.addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");if(go&&!e.target.closest("a,button")){location.hash="#"+go.dataset.go;return}
+  const ch=e.target.closest("[data-cheer]");if(ch){const id=ch.dataset.cheer;S.cheers[id]=!S.cheers[id];S.cheerCount+=S.cheers[id]?1:-1;save();render();checkBadges();return}
+  const f=e.target.closest("[data-f]");if(f){S.filter=f.dataset.f;render();return}
+  const v=e.target.closest("[data-ver]");if(v){goal(v.dataset.ver).status="verified";save();toast(t("t_ver"));render();return}
+  const m=e.target.closest("[data-more]");if(m){goal(m.dataset.more).status="more";save();toast(t("t_more"));render()}
+});
+app.addEventListener("keydown",e=>{const go=e.target.closest("[data-go]");if(go&&e.key==="Enter")location.hash="#"+go.dataset.go});
+document.getElementById("l-id").onclick=()=>{S.lang="id";save();render()};
+document.getElementById("l-en").onclick=()=>{S.lang="en";save();render()};
+document.getElementById("reset").onclick=()=>{S=seed();save();lastEarned=earned();render();toast(t("reset"))};
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
